@@ -282,10 +282,21 @@ const recipes = [
 ]            
                     
 
+
 function displayRecipes(recipeList) {
     const gallery = document.querySelector('.gallery');
 
-    gallery.innerHTML = recipeList.map(recipe => {
+    if (recipeList.length === 0) {
+        gallery.innerHTML = '<p>No recipes found. Try another search!</p>';
+        return;
+    }
+
+    // Sort recipes alphabetically by name
+    const sortedRecipes = [...recipeList].sort((a, b) => {
+        return a.name.localeCompare(b.name);
+    });
+
+    gallery.innerHTML = sortedRecipes.map(recipe => {
         const fullStars = Math.floor(recipe.rating);
         const emptyStars = 5 - fullStars;
 
@@ -318,6 +329,7 @@ function displayRecipes(recipeList) {
         `;
     }).join('');
 }
+
 
 // Search functionality
 const searchForm = document.querySelector('.search-form');
