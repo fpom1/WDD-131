@@ -254,7 +254,7 @@ function displayItems() {
         const claim = document.createElement("a");
         claim.className = "claim-button";
         claim.href =
-            `instructions.html?item=${encodeURIComponent(item.id ?? "")}`;
+            `about.html?item=${encodeURIComponent(item.id ?? "")}`;
         claim.textContent = "Claim this item";
 
         details.append(
