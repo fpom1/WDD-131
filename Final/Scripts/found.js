@@ -248,13 +248,10 @@ function displayItems() {
         location.textContent =
             `Where: ${item.location || "Unknown"}`;
 
-        const id = document.createElement("p");
-        id.textContent = `ID: #${item.id ?? "N/A"}`;
-
         const claim = document.createElement("a");
         claim.className = "claim-button";
         claim.href =
-            `instructions.html?item=${encodeURIComponent(item.id ?? "")}`;
+            `about.html?item=${encodeURIComponent(item.id ?? "")}`;
         claim.textContent = "Claim this item";
 
         details.append(
